@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Photo Sphere</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./assets/vendor/three/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="photoSphere" aria-label="3D photo sphere"></canvas>
+
+      <header class="topbar">
+        <div>
+          <h1>我们去过许多地方</h1>
+        </div>
+        <div class="counter" id="counter">0 / 60</div>
+      </header>
+
+      <div class="load-meter" aria-hidden="true">
+        <span id="loadBar"></span>
+      </div>
+
+      <audio id="backgroundMusic" src="./assets/audio/haomeimei-women-quguo-xuduo-difang.mp3" preload="auto" loop></audio>
+      <button class="music-toggle is-playing" id="musicToggle" type="button" aria-label="关闭背景音乐" aria-pressed="true">🎵</button>
+
+      <section class="viewer" id="viewer" aria-hidden="true">
+        <button class="icon-button viewer-close" id="closeViewer" type="button" aria-label="回到球面">×</button>
+        <button class="icon-button viewer-nav viewer-prev" id="prevPhoto" type="button" aria-label="上一张">‹</button>
+        <figure class="viewer-frame">
+          <img id="viewerImage" alt="Selected photo" />
+          <figcaption id="viewerCaption"></figcaption>
+        </figure>
+        <button class="icon-button viewer-nav viewer-next" id="nextPhoto" type="button" aria-label="下一张">›</button>
+      </section>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
